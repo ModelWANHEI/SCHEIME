@@ -1,0 +1,3 @@
+*.fasl
+*.exe
+.vscode/
