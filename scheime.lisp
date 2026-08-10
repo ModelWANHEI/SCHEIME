@@ -1,6 +1,9 @@
 (defconstant +left-paren+ #\()
 (defconstant +right-paren+ #\))
 
+(declaim (ftype function evaluate-parsed-tokens))
+(declaim (ftype function list-parser))
+
 (defun primitive-add (&rest arguments)
     (let ((sum 0))
         (dolist (argument arguments)
@@ -39,6 +42,7 @@
 (defun primitive-eq? (a b) (eql a b))
 
 (defun special-quote (operands) (car operands))
+(defun special-eval (operands) (evaluate-parsed-tokens (evaluate-parsed-tokens (car operands))))
 (defun special-if (arguments) 
     (unless (= (length arguments) 3)
         (error "if expects exactly 3 operands"))
@@ -71,6 +75,7 @@
         def-code))
 (defparameter *special-environment*
     `(((#\q #\u #\o #\t #\e) . ,#'special-quote)
+      ((#\e #\v #\a #\l) . ,#'special-eval)
       ((#\i #\f) . ,#'special-if)
       ((#\d #\e #\f #\i #\n #\e) . ,#'special-define)
       ((#\l #\a #\m #\b #\d #\a) . ,#'special-lambda)
@@ -92,7 +97,8 @@
     ((#\l #\i #\s #\t) . ,#'primitive-list)
     ((#\n #\u #\l #\l #\?) . ,#'primitive-null?)
     ((#\e #\q #\?) . ,#'primitive-eq?)
-    ((#\p #\i) . 3.14159265359)))
+    ((#\p #\i) . 3.14159265359)
+    ((#\u #\n #\c #\i #\a) . 0.08333333333)))
 
 (defmacro flush-current (curr-token token-list)
     `(unless (null ,curr-token)
@@ -233,3 +239,5 @@
     (if args
         (run-script (first args))
         (scheimerepl))))
+
+(main)
