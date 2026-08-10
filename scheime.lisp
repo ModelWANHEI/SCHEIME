@@ -2,7 +2,7 @@
 (defconstant +right-paren+ #\))
 
 (declaim (ftype function evaluate-parsed-tokens))
-(declaim (ftype function list-parser))
+(declaim (ftype function run-script))
 
 (defun primitive-add (&rest arguments)
     (let ((sum 0))
@@ -237,7 +237,9 @@
 (defun main ()
   (let ((args (cdr sb-ext:*posix-argv*)))
     (if args
-        (run-script (first args))
+        (progn (run-script (first args))
+                   (format t "~%")
+                   (scheimerepl))
         (scheimerepl))))
 
 (main)
